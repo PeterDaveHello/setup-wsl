@@ -495,8 +495,9 @@ suspend fun adjustWslConf() {
         commandLine = "wsl",
         args = arrayOf(
             "--distribution", wslId(),
-            "sh", "-c", "echo '$wslConf' >/etc/wsl.conf"
-        )
+            "sh", "-c", "cat >/etc/wsl.conf"
+        ),
+        options = ExecOptions(input = Buffer.from("$wslConf\n"))
     )
     executeWslCommand(
         wslArguments = arrayOf("--terminate", wslId()),
