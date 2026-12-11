@@ -684,6 +684,7 @@ workflowWithCopyright(
                 wslConf = """
                     [automount]
                     options = uid=1000
+                    # Keep 'quotes' and \n literal.
                 """.trimIndent()
             )
         )
@@ -702,7 +703,7 @@ workflowWithCopyright(
             name = "Test - /etc/wsl.conf should have expected content",
             command = """
                 [ -f /etc/wsl.conf ]
-                diff -u <(echo -e '[automount]\noptions = uid=1000') /etc/wsl.conf
+                diff -u <(printf '%s\n' '[automount]' 'options = uid=1000' "# Keep 'quotes' and \n literal.") /etc/wsl.conf
             """
         )
         runAfterSuccess(
@@ -745,7 +746,7 @@ workflowWithCopyright(
             name = "Test - /etc/wsl.conf should not exist or not have the content we will put there",
             command = """
                 if [ -f /etc/wsl.conf ]; then
-                    if diff -u <(echo -e '[automount]\nroot = /') /etc/wsl.conf; then
+                    if diff -u <(printf '%s\n' '[automount]' 'root = /' "# The user's configuration.") /etc/wsl.conf; then
                         false
                     fi
                 fi
@@ -770,6 +771,7 @@ workflowWithCopyright(
                 wslConf = """
                     [automount]
                     root = /
+                    # The user's configuration.
                 """.trimIndent(),
                 wslVersion = null
             )
@@ -778,7 +780,7 @@ workflowWithCopyright(
             name = "Test - /etc/wsl.conf should have expected content",
             command = """
                 [ -f /etc/wsl.conf ]
-                diff -u <(echo -e '[automount]\nroot = /') /etc/wsl.conf
+                diff -u <(printf '%s\n' '[automount]' 'root = /' "# The user's configuration.") /etc/wsl.conf
             """
         )
         runAfterSuccess(
